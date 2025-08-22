@@ -1,0 +1,679 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(263, 85%, 67%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(263, 85%, 67%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* EPK Theme Custom Properties */
+:root {
+  --epk-primary: hsl(263, 85%, 67%);
+  --epk-border-radius: 8px;
+  --epk-font-family: inherit;
+  --epk-font-size: 16px;
+  --epk-section-padding: 24px;
+  --epk-section-margin: 16px;
+}
+
+/* Custom EPK Builder Styles */
+.epk-canvas {
+  font-family: var(--epk-font-family);
+  font-size: var(--epk-font-size);
+}
+
+.epk-section {
+  @apply relative border-2 border-dashed border-transparent hover:border-primary rounded-lg transition-all duration-300;
+  padding: var(--epk-section-padding);
+  margin: var(--epk-section-margin) 0;
+  border-radius: var(--epk-border-radius);
+}
+
+.epk-section-content {
+  border-radius: var(--epk-border-radius);
+  padding: var(--epk-section-padding);
+}
+
+/* Layout Specific Styles */
+.layout-compact {
+  --epk-section-padding: 12px;
+  --epk-section-margin: 8px;
+}
+
+.layout-normal {
+  --epk-section-padding: 24px;
+  --epk-section-margin: 16px;
+}
+
+.layout-spacious {
+  --epk-section-padding: 32px;
+  --epk-section-margin: 24px;
+}
+
+/* Drop Zone Styles */
+.drop-zone {
+  @apply border-2 border-dashed rounded-lg transition-all duration-300;
+  border-color: hsl(var(--muted-foreground) / 0.3);
+  border-radius: var(--epk-border-radius);
+}
+
+.drop-zone.drag-over {
+  @apply border-primary;
+  background-color: hsl(var(--primary) / 0.05);
+  border-color: var(--epk-primary);
+}
+
+/* Responsive Grid Layouts */
+.epk-canvas[data-layout="masonry"] {
+  columns: 1;
+}
+
+@media (min-width: 768px) {
+  .epk-canvas[data-layout="masonry"] {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .epk-canvas[data-layout="masonry"] {
+    columns: 3;
+  }
+}
+
+.epk-canvas[data-layout="masonry"] > * {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+/* Theme-based styling */
+.epk-section h1, .epk-section h2, .epk-section h3 {
+  color: var(--epk-primary);
+}
+
+.epk-section button {
+  background-color: var(--epk-primary);
+  border-radius: var(--epk-border-radius);
+}
+
+/* Mobile responsiveness improvements */
+@media (max-width: 640px) {
+  .epk-canvas {
+    padding: 1rem !important;
+    max-width: 100% !important;
+  }
+  
+  .epk-canvas[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .layout-spacious {
+    --epk-section-padding: 16px;
+    --epk-section-margin: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .epk-canvas[data-layout="two-column"],
+  .epk-canvas[data-layout="three-column"],
+  .epk-canvas[data-layout="grid-2x2"],
+  .epk-canvas[data-layout="grid-3x3"] {
+    display: block !important;
+  }
+  
+  .epk-canvas[data-layout="two-column"] > *,
+  .epk-canvas[data-layout="three-column"] > *,
+  .epk-canvas[data-layout="grid-2x2"] > *,
+  .epk-canvas[data-layout="grid-3x3"] > * {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Responsive section styles */
+@media (max-width: 768px) {
+  .epk-section {
+    padding: var(--section-padding-mobile, 1rem);
+    margin: var(--section-margin-mobile, 0.5rem) 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .epk-section {
+    padding: var(--section-padding-mobile, 0.75rem);
+    margin: var(--section-margin-mobile, 0.25rem) 0;
+  }
+}
+
+.epk-section:hover .epk-section-controls {
+  @apply opacity-100;
+}
+
+.epk-section-controls {
+  @apply absolute top-2 right-2 opacity-0 transition-opacity duration-200;
+}
+
+.drag-handle {
+  @apply cursor-move hover:bg-gray-100 dark:hover:bg-gray-700 p-2 rounded transition-colors;
+}
+
+/* Layout spacing classes for theme system */
+.layout-compact {
+  @apply space-y-4;
+}
+
+.layout-normal {
+  @apply space-y-8;
+}
+
+.layout-spacious {
+  @apply space-y-12;
+}
+
+.drop-zone {
+  @apply border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-12 text-center bg-gray-50 dark:bg-gray-800/50 transition-all duration-300;
+}
+
+.drop-zone.drag-over {
+  @apply border-primary bg-blue-50 dark:bg-slate-700;
+}
+
+.canvas-container {
+  @apply bg-gray-100 dark:bg-gray-900 p-6;
+}
+
+.canvas-preview {
+  @apply max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-lg min-h-full transition-all duration-300;
+}
+
+.canvas-preview.mobile {
+  @apply max-w-sm;
+}
+
+.canvas-preview.tablet {
+  @apply max-w-2xl;
+}
+
+.canvas-preview.desktop {
+  @apply max-w-4xl;
+}
+
+/* Theme color variables for EPK customization */
+.epk-theme-modern {
+  --epk-primary: hsl(245, 100%, 60%);
+  --epk-secondary: hsl(300, 100%, 70%);
+  --epk-background: hsl(0, 0%, 100%);
+  --epk-text: hsl(0, 0%, 10%);
+}
+
+.epk-theme-minimal {
+  --epk-primary: hsl(0, 0%, 20%);
+  --epk-secondary: hsl(0, 0%, 40%);
+  --epk-background: hsl(0, 0%, 98%);
+  --epk-text: hsl(0, 0%, 15%);
+}
+
+.epk-theme-dark {
+  --epk-primary: hsl(240, 100%, 70%);
+  --epk-secondary: hsl(280, 100%, 70%);
+  --epk-background: hsl(240, 10%, 10%);
+  --epk-text: hsl(0, 0%, 95%);
+}
+
+.epk-theme-vibrant {
+  --epk-primary: hsl(330, 100%, 65%);
+  --epk-secondary: hsl(30, 100%, 65%);
+}
+
+/* Utility classes for line clamping */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Layout preset styles */
+.epk-canvas[data-layout="single"] {
+  display: block;
+  max-width: var(--container-max-width, 800px);
+  margin: 0 auto;
+}
+
+.epk-canvas[data-layout="two-column"] {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--grid-gap, 24px);
+  max-width: var(--container-max-width, 1200px);
+  margin: 0 auto;
+}
+
+.epk-canvas[data-layout="three-column"] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap, 20px);
+  max-width: var(--container-max-width, 1400px);
+  margin: 0 auto;
+}
+
+.epk-canvas[data-layout="grid-2x2"] {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 300px);
+  gap: var(--grid-gap, 20px);
+  max-width: var(--container-max-width, 1000px);
+  margin: 0 auto;
+}
+
+.epk-canvas[data-layout="grid-3x3"] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 250px);
+  gap: var(--grid-gap, 16px);
+  max-width: var(--container-max-width, 1400px);
+  margin: 0 auto;
+}
+
+.epk-canvas[data-layout="masonry"] {
+  display: block;
+  columns: var(--masonry-columns, 3);
+  column-gap: var(--grid-gap, 20px);
+  max-width: var(--container-max-width, 1200px);
+  margin: 0 auto;
+}
+
+.epk-canvas[data-layout="masonry"] .epk-section {
+  break-inside: avoid;
+  margin-bottom: var(--grid-gap, 20px);
+}
+
+/* Layout spacing classes */
+.layout-compact {
+  @apply space-y-4;
+}
+
+.layout-compact .epk-section {
+  @apply py-8 px-6;
+}
+
+.layout-normal {
+  @apply space-y-8;
+}
+
+.layout-normal .epk-section {
+  @apply py-12 px-8;
+}
+
+.layout-spacious {
+  @apply space-y-16;
+}
+
+.layout-spacious .epk-section {
+  @apply py-20 px-12;
+}
+
+/* Music player styles */
+.music-player {
+  @apply bg-gray-100 dark:bg-gray-800 rounded-lg p-4 shadow-inner;
+}
+
+.music-track {
+  @apply flex items-center space-x-4 p-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors cursor-pointer;
+}
+
+.music-track.playing {
+  @apply bg-primary bg-opacity-10 border border-primary border-opacity-20;
+}
+
+/* Video gallery styles */
+.video-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+.video-item {
+  @apply bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow;
+}
+
+.video-thumbnail {
+  @apply w-full aspect-video bg-gray-200 dark:bg-gray-700 flex items-center justify-center;
+}
+
+/* Hero button styles */
+.hero-button {
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105 active:scale-95;
+}
+
+.hero-button.primary {
+  @apply bg-primary text-primary-foreground hover:bg-primary hover:bg-opacity-90 shadow-lg hover:shadow-xl;
+}
+
+.hero-button.secondary {
+  @apply bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground;
+}
+
+.hero-button.outline {
+  @apply bg-transparent border border-gray-300 dark:border-gray-600 text-foreground hover:bg-gray-100 dark:hover:bg-gray-700;
+}
+
+.epk-theme-vibrant {
+  --epk-primary: hsl(330, 100%, 60%);
+  --epk-secondary: hsl(30, 100%, 60%);
+  --epk-background: hsl(0, 0%, 100%);
+  --epk-text: hsl(0, 0%, 10%);
+}
+
+/* Loading animations */
+.loading-shimmer {
+  @apply bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200 animate-pulse;
+}
+
+.dark .loading-shimmer {
+  @apply from-gray-700 via-gray-600 to-gray-700;
+}
+
+/* Content editable styles */
+[contenteditable="true"] {
+  @apply outline-none ring-2 ring-transparent focus:ring-blue-300 rounded transition-all;
+}
+
+[contenteditable="true"]:focus {
+  @apply bg-blue-50 dark:bg-blue-900;
+}
+
+/* Drag and drop visual feedback */
+.dragging {
+  @apply opacity-50 transform rotate-2 scale-95 transition-all duration-200;
+}
+
+.drag-preview {
+  @apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg p-4 transform rotate-2;
+}
+
+/* Typography overrides for EPK content */
+.epk-content h1 {
+  @apply text-4xl md:text-5xl font-bold mb-4;
+}
+
+.epk-content h2 {
+  @apply text-3xl font-bold mb-4;
+}
+
+.epk-content h3 {
+  @apply text-2xl font-semibold mb-3;
+}
+
+.epk-content p {
+  @apply text-base leading-relaxed mb-4;
+}
+
+.epk-content a {
+  @apply text-primary hover:text-blue-600 transition-colors underline;
+}
+
+/* Responsive image styles */
+.epk-image {
+  @apply w-full h-auto rounded-lg shadow-md;
+}
+
+.epk-hero-image {
+  @apply w-full h-64 md:h-96 object-cover rounded-xl;
+}
+
+/* Custom scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  @apply w-2;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-500;
+}
+
+/* Toast notifications */
+.toast-enter {
+  @apply transform translate-x-full opacity-0;
+}
+
+.toast-enter-active {
+  @apply transform translate-x-0 opacity-100 transition-all duration-300;
+}
+
+.toast-exit {
+  @apply transform translate-x-0 opacity-100;
+}
+
+.toast-exit-active {
+  @apply transform translate-x-full opacity-0 transition-all duration-300;
+}
+
+/* Color picker styles */
+input[type="color"] {
+  @apply w-full h-10 rounded-lg border-0 cursor-pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  @apply p-0 border-0 rounded-lg overflow-hidden;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  @apply border-0 rounded-lg;
+}
+
+/* Section animations */
+.section-enter {
+  @apply opacity-0 transform translate-y-4;
+}
+
+.section-enter-active {
+  @apply opacity-100 transform translate-y-0 transition-all duration-300;
+}
+
+.section-exit {
+  @apply opacity-100 transform translate-y-0;
+}
+
+.section-exit-active {
+  @apply opacity-0 transform translate-y-4 transition-all duration-300;
+}
+
+/* Mobile responsive utilities */
+@media (max-width: 768px) {
+  .mobile-hidden {
+    @apply hidden;
+  }
+  
+  .mobile-full {
+    @apply w-full;
+  }
+  
+  .mobile-stack {
+    @apply flex-col space-x-0 space-y-4;
+  }
+}
+
+/* Print styles for EPK */
+@media print {
+  .no-print {
+    @apply hidden;
+  }
+  
+  .print-break {
+    @apply break-after-page;
+  }
+  
+  .epk-content {
+    @apply text-black bg-white;
+  }
+}
+
+/* Focus styles for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .epk-section {
+    @apply border-solid border-gray-900 dark:border-gray-100;
+  }
+  
+  .drop-zone {
+    @apply border-solid border-gray-900 dark:border-gray-100;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    @apply transition-none animate-none;
+  }
+}
+
+/* Handle overflow properly throughout the app */
+.epk-builder-container {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.epk-content-area {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+}
+
+.epk-sidebar {
+  width: 320px;
+  overflow-y: auto;
+  border-right: 1px solid hsl(var(--border));
+  max-height: 100%;
+}
+
+.epk-main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  max-height: 100%;
+}
+
+/* Custom scrollbars */
+.epk-sidebar::-webkit-scrollbar,
+.epk-main-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.epk-sidebar::-webkit-scrollbar-track,
+.epk-main-content::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+.epk-sidebar::-webkit-scrollbar-thumb,
+.epk-main-content::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 3px;
+}
+
+.epk-sidebar::-webkit-scrollbar-thumb:hover,
+.epk-main-content::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground));
+}
+
+/* Component overflow handling */
+.component-container {
+  overflow: hidden;
+}
+
+.component-content {
+  overflow-y: auto;
+  max-height: 100%;
+}
+
+/* Dialog content overflow */
+.dialog-content-scrollable {
+  overflow-y: auto;
+  max-height: 80vh;
+}
+
+/* Section content overflow */
+.section-content {
+  overflow: hidden;
+}
+
+.section-content-scrollable {
+  overflow-y: auto;
+  max-height: 100%;
+}
