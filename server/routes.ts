@@ -94,12 +94,50 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/auth/verify-otp", verifyOTP);
   app.post("/api/auth/logout", logout);
   app.put("/api/auth/profile", requireAuth as any, updateProfile);
+  app.post("/api/auth/complete-onboarding", requireAuth as any, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { artistType, performanceType, stageName, epkManagementType } = req.body;
+
+      if (!artistType || !performanceType || !stageName || !epkManagementType) {
+        return res.status(400).json({ message: "All onboarding fields are required" });
+      }
+
+      const user = await storage.updateUser(userId, {
+        artistType,
+        performanceType,
+        stageName,
+        epkManagementType,
+        hasCompletedOnboarding: true,
+      });
+      
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      res.json({ message: "Onboarding completed successfully", user });
+    } catch (error) {
+      console.error("Complete onboarding error:", error);
+      res.status(500).json({ message: "Failed to complete onboarding" });
+    }
+  });
 
   // ---------------------------
   // Config routes
   // ---------------------------
   app.get("/api/artist-types", (_req, res) => {
     res.json(ARTIST_TYPES);
+  });
+
+  app.get("/api/artist-forms", (_req, res) => {
+    try {
+      const artistFormsPath = path.join(process.cwd(), "shared", "artist.json");
+      const artistForms = JSON.parse(fs.readFileSync(artistFormsPath, "utf8"));
+      res.json(artistForms);
+    } catch (error) {
+      console.error("Error reading artist forms:", error);
+      res.status(500).json({ message: "Failed to load artist forms" });
+    }
   });
 
   // ---------------------------

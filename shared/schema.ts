@@ -21,6 +21,12 @@ export const users = pgTable("users", {
   phoneNumber: varchar("phone_number").unique().notNull(),
   name: text("name"),
   isVerified: boolean("is_verified").default(false),
+  // Onboarding data
+  artistType: text("artist_type"),
+  performanceType: text("performance_type"), // solo or group
+  stageName: text("stage_name"),
+  epkManagementType: text("epk_management_type"), // self, both, manager
+  hasCompletedOnboarding: boolean("has_completed_onboarding").default(false),
   createdAt: timestamp("created_at").default(sql`now()`),
   updatedAt: timestamp("updated_at").default(sql`now()`),
 });

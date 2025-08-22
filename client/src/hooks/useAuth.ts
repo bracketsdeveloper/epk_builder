@@ -52,10 +52,28 @@ export function useAuth() {
     },
   });
 
+  const completeOnboardingMutation = useMutation({
+    mutationFn: async ({ artistType, performanceType, stageName, epkManagementType }: {
+      artistType: string;
+      performanceType: "solo" | "group";
+      stageName: string;
+      epkManagementType: "self" | "both" | "manager";
+    }) => {
+      const response = await apiRequest("/api/auth/complete-onboarding", "POST", {
+        artistType, performanceType, stageName, epkManagementType
+      });
+      return await response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+    },
+  });
+
   return {
     user: user as User | null,
     isLoading,
     isAuthenticated: !!user,
+    needsOnboarding: !!user && !user.hasCompletedOnboarding,
     login: loginMutation.mutateAsync,
     isLoggingIn: loginMutation.isPending,
     sendOTP: sendOTPMutation.mutateAsync,
@@ -64,5 +82,7 @@ export function useAuth() {
     isLoggingOut: logoutMutation.isPending,
     updateProfile: updateProfileMutation.mutateAsync,
     isUpdatingProfile: updateProfileMutation.isPending,
+    completeOnboarding: completeOnboardingMutation.mutateAsync,
+    isCompletingOnboarding: completeOnboardingMutation.isPending,
   };
 }

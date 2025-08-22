@@ -165,3 +165,32 @@ export async function updateProfile(req: AuthRequest, res: Response) {
     res.status(500).json({ message: "Failed to update profile" });
   }
 }
+
+// Complete onboarding
+export async function completeOnboarding(req: AuthRequest, res: Response) {
+  try {
+    const userId = req.user.id;
+    const { artistType, performanceType, stageName, epkManagementType } = req.body;
+
+    if (!artistType || !performanceType || !stageName || !epkManagementType) {
+      return res.status(400).json({ message: "All onboarding fields are required" });
+    }
+
+    const user = await storage.updateUser(userId, {
+      artistType,
+      performanceType,
+      stageName,
+      epkManagementType,
+      hasCompletedOnboarding: true,
+    });
+    
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    res.json({ message: "Onboarding completed successfully", user });
+  } catch (error) {
+    console.error("Complete onboarding error:", error);
+    res.status(500).json({ message: "Failed to complete onboarding" });
+  }
+}

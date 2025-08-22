@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Musical Arts",
+    "description": "Musicians, composers, bands, DJs, music producers, singers, songwriters, sound engineers, music directors"
+  },
+  {
+    "name": "Performance Arts", 
+    "description": "Actors, dancers, comedians, performers, theater artists, stage performers, improv artists, voice actors"
+  },
+  {
+    "name": "Fine Arts",
+    "description": "Painters, sculptors, illustrators, visual artists, digital artists, mixed media artists, installation artists"
+  },
+  {
+    "name": "Lensography",
+    "description": "Photographers, cinematographers, videographers, documentary makers, wedding photographers, portrait photographers"
+  },
+  {
+    "name": "Culinary Arts",
+    "description": "Chefs, food stylists, culinary professionals, bakers, pastry chefs, food bloggers, restaurant owners"
+  },
+  {
+    "name": "Fashion Arts",
+    "description": "Designers, stylists, fashion professionals, costume designers, fashion bloggers, runway models, fashion photographers"
+  },
+  {
+    "name": "Linguistics",
+    "description": "Writers, translators, language professionals, authors, poets, editors, journalists, copywriters"
+  },
+  {
+    "name": "Athletics",
+    "description": "Athletes, trainers, sports professionals, coaches, fitness instructors, sports therapists, sports nutritionists"
+  },
+  {
+    "name": "Health & Fitness",
+    "description": "Fitness trainers, wellness coaches, health professionals, yoga instructors, personal trainers, nutritionists"
+  },
+  {
+    "name": "Education",
+    "description": "Teachers, professors, educational professionals, tutors, educational consultants, curriculum developers"
+  },
+  {
+    "name": "Home Improvement",
+    "description": "Contractors, designers, home improvement specialists, interior designers, architects, landscapers"
+  },
+  {
+    "name": "Care",
+    "description": "Caregivers, therapists, care professionals, social workers, counselors, elderly care specialists"
+  },
+  {
+    "name": "Medicine",
+    "description": "Doctors, nurses, medical professionals, specialists, surgeons, medical researchers, healthcare providers"
+  },
+  {
+    "name": "Gaming",
+    "description": "Game developers, streamers, esports professionals, game designers, gaming content creators, professional gamers"
+  },
+  {
+    "name": "Planning & Management",
+    "description": "Event planners, project managers, consultants, wedding planners, business consultants, organizational specialists"
+  }
+]

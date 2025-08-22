@@ -11,12 +11,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, MoreVertical, Eye, Edit, Trash2, ExternalLink, User, LogOut, Loader2 } from "lucide-react";
+import { Header } from "@/components/layout/header";
+import { Plus, MoreVertical, Eye, Edit, Trash2, ExternalLink, Loader2 } from "lucide-react";
 import { useLocation } from "wouter";
 import type { EPK } from "@shared/schema";
 
 export default function Dashboard() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const [_, setLocation] = useLocation();
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [newEPKData, setNewEPKData] = useState({
@@ -124,21 +125,6 @@ export default function Dashboard() {
     createEPKMutation.mutate(newEPKData);
   };
 
-  const handleLogout = async () => {
-    try {
-      await logout();
-      toast({
-        title: "Success",
-        description: "Logged out successfully!",
-      });
-    } catch (error: any) {
-      toast({
-        title: "Error",
-        description: error.message || "Failed to logout",
-        variant: "destructive",
-      });
-    }
-  };
 
   const generateSlug = (artistName: string) => {
     return artistName
@@ -148,40 +134,15 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">EPK Builder</h1>
-              <p className="text-sm text-gray-600">Welcome back, {user?.name || user?.phoneNumber}!</p>
-            </div>
-            
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm">
-                  <User className="h-4 w-4 mr-2" />
-                  Account
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={handleLogout}>
-                  <LogOut className="h-4 w-4 mr-2" />
-                  Logout
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </div>
-      </header>
-
+    <div className="min-h-screen bg-background">
+      <Header />
+      
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">Your EPKs</h2>
-            <p className="text-gray-600">Create and manage your electronic press kits</p>
+            <h2 className="text-xl font-semibold">Your EPKs</h2>
+            <p className="text-muted-foreground">Create and manage your electronic press kits</p>
           </div>
           
           <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>

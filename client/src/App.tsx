@@ -11,11 +11,15 @@ import AuthPage from "@/pages/auth";
 import Dashboard from "@/pages/dashboard";
 import Builder from "@/pages/builder";
 import EPKPage from "@/pages/epk";
+import ProfilePage from "@/pages/profile";
 import NotFound from "@/pages/not-found";
+import { OnboardingFlow } from "@/components/onboarding/onboarding-flow";
+import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
 function AuthWrapper({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, needsOnboarding, completeOnboarding, user } = useAuth();
+  const { toast } = useToast();
 
   if (isLoading) {
     return (
@@ -32,6 +36,31 @@ function AuthWrapper({ children }: { children: React.ReactNode }) {
     return <AuthPage />;
   }
 
+  if (needsOnboarding) {
+    const handleOnboardingComplete = async (data: any) => {
+      try {
+        await completeOnboarding(data);
+        toast({
+          title: "Welcome!",
+          description: "Your profile has been set up successfully. Welcome to EPK Builder!",
+        });
+      } catch (error: any) {
+        toast({
+          title: "Error",
+          description: error.message || "Failed to complete onboarding",
+          variant: "destructive",
+        });
+      }
+    };
+
+    return (
+      <OnboardingFlow 
+        onComplete={handleOnboardingComplete}
+        userName={user?.name || undefined}
+      />
+    );
+  }
+
   return <>{children}</>;
 }
 
@@ -40,7 +69,9 @@ function Router() {
     <AuthWrapper>
       <Switch>
         <Route path="/" component={Dashboard} />
+        <Route path="/dashboard" component={Dashboard} />
         <Route path="/builder/:id?" component={Builder} />
+        <Route path="/profile" component={ProfilePage} />
         <Route path="/epk/:slug" component={EPKPage} />
         <Route component={NotFound} />
       </Switch>
