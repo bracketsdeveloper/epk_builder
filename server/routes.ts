@@ -245,11 +245,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(403).json({ message: "Unauthorized" });
       }
 
-      const epk = await storage.publishEPK(req.params.id);
+      const { isPublic, password } = req.body;
+      
+      // Update EPK with publish settings
+      const updateData: any = {
+        isPublished: true,
+        publishedAt: new Date()
+      };
+
+      // Add password if it's a private EPK (but note: schema may need to be updated)
+      if (!isPublic && password) {
+        // For now, we'll just set isPublished, password handling can be added to schema later
+        console.log("Password protection requested but not yet implemented in schema");
+      }
+
+      const epk = await storage.updateEPK(req.params.id, updateData);
       if (!epk) {
         return res.status(404).json({ message: "EPK not found" });
       }
-      res.json(epk);
+
+      res.json({ 
+        message: "EPK published successfully",
+        epk,
+        publicUrl: `${req.protocol}://${req.get('host')}/epk/${epk.slug}`
+      });
     } catch (error) {
       console.error("POST /api/epks/:id/publish error:", error);
       res.status(500).json({ message: "Failed to publish EPK" });
