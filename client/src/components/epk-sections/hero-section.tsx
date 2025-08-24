@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Settings, Upload, Link, LayoutTemplate } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FileLinkInput } from "@/components/file-link-input";
 
 interface HeroSectionProps {
   data: {
@@ -239,6 +240,32 @@ export function HeroSection({ data = {}, isEditing = false, onUpdate }: HeroSect
                   onChange={(e) => handleUpdate('textColor', e.target.value)}
                 />
               </div>
+            </div>
+
+            {/* Image Upload Section */}
+            <div className="col-span-full">
+              <FileLinkInput
+                label="Profile Image"
+                value={editData.image || ''}
+                onChange={(value) => handleUpdate('image', value)}
+                accept="image/*"
+                placeholder="Upload your profile image or enter image URL"
+                description="Upload a high-quality profile image for your hero section"
+                fileType="image"
+              />
+            </div>
+
+            {/* Background Image Upload Section */}
+            <div className="col-span-full">
+              <FileLinkInput
+                label="Background Image"
+                value={editData.backgroundImage || ''}
+                onChange={(value) => handleUpdate('backgroundImage', value)}
+                accept="image/*"
+                placeholder="Upload background image or enter image URL"
+                description="Optional background image for your hero section"
+                fileType="image"
+              />
             </div>
           </div>
 

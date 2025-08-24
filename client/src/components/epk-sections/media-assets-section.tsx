@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { 
   Plus, 
   Trash2,
@@ -16,6 +17,7 @@ import {
   Upload
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FileLinkInput } from "@/components/file-link-input";
 
 interface MediaAsset {
   id: string;
@@ -122,11 +124,14 @@ export function MediaAssetsSection({
         </div>
         
         <div>
-          <Label>URL *</Label>
-          <Input
-            value={formData.url}
-            onChange={(e) => setFormData(prev => ({ ...prev, url: e.target.value }))}
-            placeholder="https://example.com/media.jpg"
+          <FileLinkInput
+            label="Media File URL *"
+            value={formData.url || ''}
+            onChange={(value) => setFormData(prev => ({ ...prev, url: value }))}
+            accept={formData.type === 'image' ? 'image/*' : 'video/*,audio/*'}
+            placeholder={`Upload ${formData.type} file or enter URL`}
+            description={`Upload your ${formData.type} file from device or provide a direct URL`}
+            fileType={formData.type === 'image' ? 'image' : 'video'}
           />
         </div>
         
@@ -148,13 +153,16 @@ export function MediaAssetsSection({
           />
         </div>
 
-        {formData.type === 'video' && (
+        {(formData.type as string) === 'video' && (
           <div>
-            <Label>Thumbnail URL</Label>
-            <Input
-              value={formData.thumbnail}
-              onChange={(e) => setFormData(prev => ({ ...prev, thumbnail: e.target.value }))}
-              placeholder="https://example.com/thumbnail.jpg"
+            <FileLinkInput
+              label="Video Thumbnail"
+              value={formData.thumbnail || ''}
+              onChange={(value) => setFormData(prev => ({ ...prev, thumbnail: value }))}
+              accept="image/*"
+              placeholder="Upload thumbnail image or enter URL"
+              description="Optional: Upload a custom thumbnail for your video"
+              fileType="image"
             />
           </div>
         )}

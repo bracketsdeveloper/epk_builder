@@ -35,19 +35,38 @@ if (!fs.existsSync(uploadDir)) {
 
 const upload = multer({
   dest: uploadDir,
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
+  limits: { fileSize: 50 * 1024 * 1024 }, // 50MB limit for larger media files
   fileFilter: (_req: any, file: any, cb: any) => {
     const allowedTypes = [
+      // Images
       "image/jpeg",
       "image/png",
       "image/gif",
       "image/webp",
       "image/svg+xml",
+      // Videos
+      "video/mp4",
+      "video/mpeg",
+      "video/quicktime",
+      "video/x-msvideo",
+      "video/webm",
+      // Audio
+      "audio/mp3",
+      "audio/mpeg",
+      "audio/wav",
+      "audio/ogg",
+      "audio/m4a",
+      "audio/webm",
+      // Documents
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "text/plain"
     ];
     if (allowedTypes.includes(file.mimetype)) {
       cb(null, true);
     } else {
-      cb(new Error("Invalid file type. Only images are allowed."));
+      cb(new Error("Invalid file type. Please upload images, videos, audio files, or documents."));
     }
   },
 });
@@ -296,13 +315,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ---------------------------
   // Media upload routes
   // ---------------------------
-  app.post("/api/media/upload", upload.single("file"), async (req: any, res) => {
+  app.post("/api/media/upload", requireAuth as any, upload.single("file"), async (req: any, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ message: "No file uploaded" });
       }
 
       const { epkId } = req.body;
+      const userId = req.user.id;
 
       const mediaFile = await storage.createMediaFile({
         filename: req.file.filename,
@@ -311,9 +331,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         size: req.file.size.toString(),
         url: `/uploads/${req.file.filename}`,
         epkId: epkId || null,
+        userId: userId, // Associate upload with the authenticated user
       });
 
-      res.status(201).json(mediaFile);
+      res.status(201).json({
+        id: mediaFile.id,
+        url: mediaFile.url,
+        originalName: mediaFile.originalName,
+        mimeType: mediaFile.mimeType,
+        size: mediaFile.size,
+        message: "File uploaded successfully"
+      });
     } catch (error) {
       console.error("POST /api/media/upload error:", error);
       res.status(500).json({ message: "Failed to upload file" });

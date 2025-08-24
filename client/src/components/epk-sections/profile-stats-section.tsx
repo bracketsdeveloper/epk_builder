@@ -22,6 +22,7 @@ import {
   Plus
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FileLinkInput } from "@/components/file-link-input";
 
 interface ProfileStatsSectionProps {
   data: {
@@ -75,10 +76,11 @@ export function ProfileStatsSection({
   };
 
   const handleNestedUpdate = (parent: string, key: string, value: any) => {
+    const parentData = editData[parent as keyof typeof editData] as Record<string, any> || {};
     const newData = {
       ...editData,
       [parent]: {
-        ...editData[parent as keyof typeof editData],
+        ...parentData,
         [key]: value
       }
     };

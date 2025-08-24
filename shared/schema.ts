@@ -82,6 +82,7 @@ export const mediaFiles = pgTable("media_files", {
   size: text("size").notNull(),
   url: text("url").notNull(),
   epkId: varchar("epk_id").references(() => epks.id),
+  userId: varchar("user_id").references(() => users.id).notNull(),
   createdAt: timestamp("created_at").default(sql`now()`),
 });
 
@@ -418,6 +419,7 @@ export const insertEPKViewSchema = createInsertSchema(epkViews).omit({
 // Define relations
 export const usersRelations = relations(users, ({ many }) => ({
   epks: many(epks),
+  mediaFiles: many(mediaFiles),
 }));
 
 export const epksRelations = relations(epks, ({ one, many }) => ({
@@ -433,6 +435,10 @@ export const mediaFilesRelations = relations(mediaFiles, ({ one }) => ({
   epk: one(epks, {
     fields: [mediaFiles.epkId],
     references: [epks.id],
+  }),
+  user: one(users, {
+    fields: [mediaFiles.userId],
+    references: [users.id],
   }),
 }));
 

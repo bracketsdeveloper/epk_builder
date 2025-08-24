@@ -26,6 +26,7 @@ import {
   ArrowDown
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FileLinkInput } from "@/components/file-link-input";
 
 interface WorkSample {
   id: string;
