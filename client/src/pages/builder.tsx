@@ -1,5 +1,6 @@
 import { useParams } from "wouter";
 import { EPKBuilder } from "@/components/epk-builder";
+import { NewEPKEditor } from "@/components/new-epk-editor";
 import { useEPK } from "@/hooks/use-epk";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle } from "lucide-react";
@@ -37,5 +38,6 @@ export default function Builder() {
     );
   }
 
-  return <EPKBuilder epk={epk} />;
+  // Use the new EPK editor with our custom components
+  return <NewEPKEditor epk={epk} />;
 }
